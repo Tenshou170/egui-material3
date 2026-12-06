@@ -555,7 +555,7 @@ impl<'a> Widget for MaterialSelect<'a> {
                             Pos2::new(rect.max.x, rect.max.y),
                         ],
                         Stroke::new(
-                            if open || response.hovered() { 2.0 } else { 1.0 },
+                            if open || response.hovered() { 2.0_f32 } else { 1.0_f32 },
                             border_color,
                         ),
                     );
@@ -567,7 +567,7 @@ impl<'a> Widget for MaterialSelect<'a> {
                     rect,
                     field_border_radius,
                     Stroke::new(
-                        if open || response.hovered() { 2.0 } else { 1.0 },
+                        if open || response.hovered() { 2.0_f32 } else { 1.0_f32 },
                         border_color,
                     ),
                     egui::epaint::StrokeKind::Outside,

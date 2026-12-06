@@ -5,7 +5,7 @@ use crate::{button::MaterialButton, theme::get_global_color};
 use egui::{
     ecolor::Color32,
     epaint::{CornerRadius, Stroke},
-    FontFamily, FontId, Id, Rect, Response, Sense, Ui, Vec2, Widget, WidgetText,
+    FontFamily, FontId, Id, Rect, Response, Sense, Ui, Vec2, Widget,
 };
 use std::collections::{HashMap, HashSet};
 
@@ -25,7 +25,7 @@ impl<'a> MaterialDataTable<'a> {
         let border_stroke = self
             .theme
             .border_stroke
-            .unwrap_or_else(|| Stroke::new(1.0, md_outline));
+            .unwrap_or_else(|| Stroke::new(1.0_f32, md_outline));
         (md_surface, border_stroke)
     }
 
@@ -109,7 +109,7 @@ impl<'a> MaterialDataTable<'a> {
             default_row_height,
             theme,
             auto_height,
-            refresh_interval,
+            refresh_interval: _,
             compact_mode,
             ..
         } = self;
@@ -898,9 +898,9 @@ impl<'a> MaterialDataTable<'a> {
                                 center + Vec2::new(5.0, -3.0),
                             ];
                             ui.painter()
-                                .line_segment([pts[0], pts[1]], Stroke::new(2.0, arrow_color));
+                                .line_segment([pts[0], pts[1]], Stroke::new(2.0_f32, arrow_color));
                             ui.painter()
-                                .line_segment([pts[1], pts[2]], Stroke::new(2.0, arrow_color));
+                                .line_segment([pts[1], pts[2]], Stroke::new(2.0_f32, arrow_color));
                         } else {
                             // Right chevron: >
                             let pts = [
@@ -909,9 +909,9 @@ impl<'a> MaterialDataTable<'a> {
                                 center + Vec2::new(-3.0, 5.0),
                             ];
                             ui.painter()
-                                .line_segment([pts[0], pts[1]], Stroke::new(2.0, arrow_color));
+                                .line_segment([pts[0], pts[1]], Stroke::new(2.0_f32, arrow_color));
                             ui.painter()
-                                .line_segment([pts[1], pts[2]], Stroke::new(2.0, arrow_color));
+                                .line_segment([pts[1], pts[2]], Stroke::new(2.0_f32, arrow_color));
                         }
 
                         let arrow_id = table_id.with(format!("drawer_arrow_{}", row_idx));

@@ -69,7 +69,7 @@ impl Widget for MaterialButton<'_> {
             ),
             MaterialButtonVariant::Outlined => (
                 Some(Color32::TRANSPARENT),      // Transparent to show parent surface
-                Some(Stroke::new(1.0, outline)), // Use outline for medium-emphasis border
+                Some(Stroke::new(1.0_f32, outline)), // Use outline for medium-emphasis border
                 button_corner_radius,
                 false,
             ),

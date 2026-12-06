@@ -1,11 +1,10 @@
 //! Builder methods for MaterialButton
 
 use super::{types::*, MaterialButton};
-use crate::{get_global_color, material_symbol::material_symbol_text};
 use egui::{
     ecolor::Color32,
     epaint::{CornerRadius, Shadow, Stroke},
-    Image, Sense, TextStyle, TextWrapMode, Vec2, WidgetText,
+    Image, Sense, TextWrapMode, Vec2, WidgetText,
 };
 
 impl<'a> MaterialButton<'a> {

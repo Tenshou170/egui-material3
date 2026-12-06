@@ -36,6 +36,8 @@ use egui::{self, Color32, FontId, Pos2, Rect, Response, Sense, Ui, Vec2, Widget}
 ///
 /// # Example
 /// ```rust
+/// use egui_material3::MaterialTabs;
+///
 /// # egui::__run_test_ui(|ui| {
 /// let mut selected_tab = 0;
 ///

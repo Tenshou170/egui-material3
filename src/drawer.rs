@@ -177,7 +177,7 @@ impl DrawerHeader {
                 egui::pos2(header_rect.min.x, border_y),
                 egui::pos2(header_rect.max.x, border_y),
             ],
-            Stroke::new(1.0, get_global_color("outlineVariant")),
+            Stroke::new(1.0_f32, get_global_color("outlineVariant")),
         );
 
         // Draw content with padding
@@ -506,7 +506,7 @@ impl<'a> MaterialDrawer<'a> {
                 let border_color = get_global_color("outlineVariant");
                 (
                     background_color,
-                    Some(Stroke::new(1.0, border_color)),
+                    Some(Stroke::new(1.0_f32, border_color)),
                     elevation,
                 )
             }
@@ -519,7 +519,7 @@ impl<'a> MaterialDrawer<'a> {
                 let border_color = get_global_color("outlineVariant");
                 (
                     background_color,
-                    Some(Stroke::new(1.0, border_color)),
+                    Some(Stroke::new(1.0_f32, border_color)),
                     elevation,
                 )
             }

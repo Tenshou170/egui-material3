@@ -10,7 +10,7 @@ fn measure_drawer_height(drawer_fn: &dyn Fn(&mut Ui), ui: &mut Ui, width: f32) -
     let temp_rect =
         egui::Rect::from_min_size(egui::pos2(-10000.0, -10000.0), egui::Vec2::new(width, 0.0));
 
-    let mut child_ui = ui.child_ui(temp_rect, egui::Layout::top_down(egui::Align::LEFT), None);
+    let mut child_ui = ui.new_child(egui::UiBuilder::new().max_rect(temp_rect).layout(egui::Layout::top_down(egui::Align::LEFT)));
 
     // Add the same padding as in actual rendering
     child_ui.add_space(8.0);
@@ -199,7 +199,7 @@ impl<'a> Widget for MaterialList<'a> {
         ui.painter().rect_stroke(
             rect,
             8.0,
-            Stroke::new(1.0, outline_variant),
+            Stroke::new(1.0_f32, outline_variant),
             egui::epaint::StrokeKind::Outside,
         );
 
@@ -523,7 +523,7 @@ impl<'a> Widget for MaterialList<'a> {
 
             // Draw drawer chevron if drawer is enabled and item has drawer
             // Skip automatic chevron if item has custom trailing content (text, icon, or widget)
-            let drawer_chevron_width = if self.allow_drawer
+            let _drawer_chevron_width = if self.allow_drawer
                 && item.drawer.is_some()
                 && item.trailing_text.is_none()
                 && item.trailing_icon.is_none()
@@ -574,7 +574,7 @@ impl<'a> Widget for MaterialList<'a> {
                     ),
                     Vec2::new(trailing_widget_width, item_rect.height()),
                 );
-                ui.allocate_ui_at_rect(widget_rect, |ui| {
+                ui.scope_builder(egui::UiBuilder::new().max_rect(widget_rect), |ui| {
                     ui.horizontal_centered(|ui| {
                         widget_fn(ui);
                     });
@@ -609,7 +609,7 @@ impl<'a> Widget for MaterialList<'a> {
                 );
 
                 // Accent stripe on the left
-                let stripe_rect = Rect::from_min_size(
+                let _stripe_rect = Rect::from_min_size(
                     Pos2::new(rect.min.x, current_y),
                     Vec2::new(4.0, 0.0), // Height updated after content
                 );
@@ -618,7 +618,7 @@ impl<'a> Widget for MaterialList<'a> {
                 let drawer_bg = primary_container.gamma_multiply(0.3);
 
                 let mut child_ui =
-                    ui.child_ui(drawer_rect, egui::Layout::top_down(egui::Align::LEFT), None);
+                    ui.new_child(egui::UiBuilder::new().max_rect(drawer_rect).layout(egui::Layout::top_down(egui::Align::LEFT)));
                 // Clip drawer to both list bounds and parent's clip rect
                 let parent_clip = ui.clip_rect();
                 let drawer_clip = rect.intersect(parent_clip);
@@ -663,7 +663,7 @@ impl<'a> Widget for MaterialList<'a> {
                 // Divider: use outlineVariant (less emphasized outline for structure)
                 ui.painter().line_segment(
                     [divider_start, divider_end],
-                    Stroke::new(1.0, outline_variant),
+                    Stroke::new(1.0_f32, outline_variant),
                 );
                 current_y += 1.0;
             }
@@ -681,10 +681,12 @@ impl<'a> Widget for MaterialList<'a> {
     }
 }
 
+#[allow(dead_code)]
 pub fn list_item(primary_text: impl Into<String>) -> ListItem<'static> {
     ListItem::new(primary_text)
 }
 
+#[allow(dead_code)]
 pub fn list() -> MaterialList<'static> {
     MaterialList::new()
 }
